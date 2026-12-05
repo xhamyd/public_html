@@ -1,11 +1,12 @@
 ---
-version: "3.8"
-
 services:
-  public_html:
-    image: nginx:alpine
+  web:
+    image: caddy:alpine
+    container_name: public-html-site
+    restart: unless-stopped
     ports:
-      - "1629:80"
+      - "${BIND_IP:-127.0.0.1}:1629:80"
     volumes:
-      - ./:/usr/share/nginx/html
-    container_name: test_website
+      - ./:/srv:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    command: caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
