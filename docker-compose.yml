@@ -1,7 +1,7 @@
 ---
 services:
   web:
-    image: caddy:alpine
+    image: caddy:2.11.9
     container_name: public-html-site
     restart: unless-stopped
     ports:
