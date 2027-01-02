@@ -1,4 +1,6 @@
 ---
+name: public_html
+
 services:
   web:
     image: caddy:2.11.9
