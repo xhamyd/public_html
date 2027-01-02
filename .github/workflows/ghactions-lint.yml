@@ -1,0 +1,14 @@
+---
+on: pull_request
+name: GitHub Actions Linter
+jobs:
+  GH-Actions-Lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Run actionlint
+        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.12
