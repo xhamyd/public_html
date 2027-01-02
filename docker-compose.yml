@@ -9,6 +9,6 @@ services:
     ports:
       - "${BIND_IP:-127.0.0.1}:1629:80"
     volumes:
-      - ./:/srv:ro
+      - "${SITE_PATH:-.}:/srv:ro"
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
     command: caddy run --config /etc/caddy/Caddyfile --adapter caddyfile

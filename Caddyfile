@@ -1,7 +1,7 @@
 :80 {
     root * /srv
     file_server {
-        hide .git .github .gitignore Caddyfile
+        hide .env .env.example .git .github .gitignore Caddyfile
         hide docker-compose.yml README.md
     }
 }
