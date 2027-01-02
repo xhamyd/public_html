@@ -6,7 +6,8 @@ jobs:
   HTML-Linter:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2  # Required with all actions
+      - uses: actions/checkout@v5
+
       - name: Checks HTML5
         uses: Cyb3r-Jak3/html5validator-action@v0.6.1
         with:

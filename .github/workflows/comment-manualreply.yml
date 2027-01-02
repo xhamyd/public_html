@@ -15,7 +15,8 @@ jobs:
     name: Issue manual-commenter
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v5
+
       - name: Sending REST API request
         env:
           ISSUE_NUMBER: ${{ github.event.inputs.issue_number }}
